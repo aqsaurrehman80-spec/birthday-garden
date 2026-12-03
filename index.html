@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Garden For You</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: linear-gradient(#172c35, #284c42, #152d2a);
+  color: white;
+  font-family: Georgia, serif;
+  text-align: center;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 15px;
+}
+
+h1 {
+  font-size: clamp(28px, 6vw, 42px);
+  font-weight: normal;
+  color: #f5e7c9;
+  margin-bottom: 12px;
+}
+
+.intro {
+  color: #d9e6d5;
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+button {
+  padding: 14px 27px;
+  border: 1px solid #e6d6ac;
+  background: #e6d6ac;
+  color: #254139;
+  border-radius: 30px;
+  font-size: 15px;
+  cursor: pointer;
+  font-family: Georgia, serif;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.06);
+}
+
+.garden {
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: 600px;
+  margin: 35px auto 15px;
+  min-height: 150px;
+}
+
+.flower {
+  font-size: clamp(38px, 9vw, 65px);
+  display: inline-block;
+  opacity: 0;
+  transform: scale(0.1) translateY(35px);
+  filter: blur(4px);
+  transition: all 1.5s cubic-bezier(.2,.8,.3,1);
+}
+
+.flower.bloom {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  filter: blur(0);
+  animation: sway 3s ease-in-out infinite alternate;
+}
+
+@keyframes sway {
+  from { rotate: -5deg; }
+  to { rotate: 5deg; }
+}
+
+.message {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 2s;
+  margin-top: 25px;
+  max-width: 520px;
+}
+
+.message.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.message h2 {
+  color: #f5dfaa;
+  font-size: 30px;
+  font-weight: normal;
+}
+
+.message p {
+  line-height: 1.9;
+  color: #e1e8d9;
+  font-size: 17px;
+}
+
+.signature {
+  color: #e7d6ad;
+  font-style: italic;
+  margin-top: 20px;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.stars span {
+  position: absolute;
+  color: #fff4cf;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.2; }
+  to { opacity: 0.9; }
+}
+
+.hidden {
+  display: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="container">
+
+  <h1>A little garden for you</h1>
+
+  <p class="intro" id="intro">
+    Some surprises are better when they bloom...
+  </p>
+
+  <button id="openButton" onclick="openGarden()">
+    Enter the garden 🌿
+  </button>
+
+  <div class="garden" id="garden">
+    <span class="flower">🤍🌷</span>
+    <span class="flower">🌹</span>
+    <span class="flower">🌻</span>
+    <span class="flower">🪷</span>
+    <span class="flower">🌹</span>
+    <span class="flower">🌼</span>
+    <span class="flower">🤍🌷</span>
+    <span class="flower">🌻</span>
+    <span class="flower">🌸</span>
+    <span class="flower">🌹</span>
+    <span class="flower">🪷</span>
+    <span class="flower">🌻</span>
+  </div>
+
+  <div class="message" id="message">
+    <h2>Happy Birthday! ✨</h2>
+
+    <p>
+      I hope life always gives you reasons to bloom.
+      May your days be filled with little joys,
+      unexpected adventures, and beautiful moments.
+      Never stop finding magic in the little things.
+    </p>
+
+    <div class="signature">
+      A little garden, just for you. 🌷
+    </div>
+  </div>
+
+</div>
+
+<script>
+
+const flowers = document.querySelectorAll(".flower");
+
+function openGarden() {
+
+  document.getElementById("openButton").classList.add("hidden");
+
+  document.getElementById("intro").innerText =
+    "Look what was waiting for you...";
+
+  flowers.forEach((flower, index) => {
+    setTimeout(() => {
+      flower.classList.add("bloom");
+    }, index * 350);
+  });
+
+  setTimeout(() => {
+    document.getElementById("message").classList.add("show");
+  }, flowers.length * 350 + 700);
+
+}
+
+// Create little glowing stars
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 35; i++) {
+  const star = document.createElement("span");
+  star.innerHTML = "✦";
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.fontSize = (8 + Math.random() * 12) + "px";
+  star.style.animationDelay = Math.random() * 3 + "s";
+  stars.appendChild(star);
+}
+
+</script>
+
+</body>
+</html>
